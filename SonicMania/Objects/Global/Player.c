@@ -1272,11 +1272,11 @@ bool32 Player_TryTransform(EntityPlayer *player, uint8 emeraldMasks)
 #endif
 
 #if MANIA_USE_PLUS
-        if (!ERZStart && globals->superMusicEnabled)
-            Music_FadeOut(0.8);
+       // if (!ERZStart && globals->superMusicEnabled)
+           // Music_FadeOut(0.8);
 #else
-        if (!ERZStart)
-            Music_TransitionTrack(TRACK_SUPER, 0.04);
+       // if (!ERZStart)
+           // Music_TransitionTrack(TRACK_SUPER, 0.04);
 #endif
 
         player->jumpAbilityState = 0;
@@ -1776,7 +1776,7 @@ void Player_HandleSuperForm(void)
             }
 
             if (stopPlaying)
-                Music_JingleFadeOut(TRACK_SUPER, true);
+               // Music_JingleFadeOut(TRACK_SUPER, true);
 
             if (self->state == ERZStart_State_PlayerSuperFly || self->state == ERZStart_State_PlayerRebound)
                 self->state = Player_State_Air;
@@ -4341,7 +4341,7 @@ void Player_State_Transform(void)
             self->state       = Player_State_Air;
             RSDK.SetSpriteAnimation(self->aniFrames, ANI_WALK, &self->animator, false, 3);
 #if MANIA_USE_PLUS
-            Music_PlayJingle(TRACK_SUPER);
+           // Music_PlayJingle(TRACK_SUPER);
 #endif
         }
     }
@@ -4355,8 +4355,8 @@ void Player_State_Transform(void)
         RSDK.SetSpriteAnimation(self->aniFrames, ANI_WALK, &self->animator, false, 3);
 
 #if MANIA_USE_PLUS
-        if (!ERZStart && globals->superMusicEnabled)
-            Music_PlayJingle(TRACK_SUPER);
+       // if (!ERZStart && globals->superMusicEnabled)
+           // Music_PlayJingle(TRACK_SUPER);
 #endif
     }
 }
