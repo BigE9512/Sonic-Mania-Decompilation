@@ -12,7 +12,7 @@ jobs:
         with:
           submodules: recursive
       - name: Configure UWP x64
-        run: cmake -B build -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION=10.0 -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-uwp -A x64 -DWITH_RSDK=OFF -DRETRO_REVISION=3 -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -DCMAKE_SYSTEM_NAME=WindowsStore -DCMAKE_SYSTEM_VERSION="10.0" -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-uwp -A x64 -DWITH_RSDK=OFF -DRETRO_REVISION=3 -DCMAKE_BUILD_TYPE=Release
       - name: Build DLL
         run: cmake --build build --config Release --parallel
       - name: Upload UWP Game.dll
